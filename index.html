@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Jira Dashboard</title> 
+    <script src="chart.js"></script>
+    <script src="chart.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+   
+
+    <div class="dashboard-container">
+        
+        <div class="dashboard-header">
+            <h1>Ticket Jira Dashboard</h1>
+            <p>Real-time analytics and insights for your support tickets</p>
+        </div>
+
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-number" id="totalTickets">0</div>
+                <div class="stat-label">Total Tickets</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="openTickets">0</div>
+                <div class="stat-label">Open Tickets</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="criticalTickets">0</div>
+                <div class="stat-label">Critical Priority</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="closedTickets">0</div>
+                <div class="stat-label">Closed Tickets</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            
+            <div class="data-filters-container">
+                <div class="data-filters">
+                    <div class="filters-section">
+                        <h3 class="filters-title">Data Filters</h3>
+                        <div class="filters-grid">
+                            <div class="filter-group"> 
+                                <label class="filter-label">Status Filter</label>
+                                <select class="filter-select" id="statusFilter">
+                                    <option value="">All Status</option> 
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="filter-label">Priority Filter</label>
+                                <select class="filter-select" id="priorityFilter">
+                                    <option value="">All Priorities</option> 
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label class="filter-label">Type Filter</label> 
+                                <select class="filter-select" id="typeFilter"> 
+                                    <option value="">All Types</option> 
+                                </select>
+                            </div>
+                            
+                            <hr class="double-line">
+
+                            <div class="filter-group">
+                                <label class="filter-label">Key Filter</label>
+                                <select class="filter-select" id="keyFilter" onchange="updateDescriptionDisplay()">
+                                    <option value="">All Key</option>
+                                </select>
+                            </div>
+                            <div>
+                                <h4 class="description-title">Key Description</h4>
+                                <div class="description-display-container">
+                                    
+                                    <div id="descriptionDisplay" class="description-content">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="description-title">Key Summary</h4>
+                                <div class="description-display-container">
+                                    
+                                    <div id="summaryDisplay" class="description-content">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="double-line">
+                        <button class="refresh-btn" onclick="refreshDashboard()">Refresh Data</button>
+                    </div>
+                </div>
+            </div>
+            
+
+            
+            <div class="charts-grid">
+
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Status Distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Priority Levels</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Tickets Over Time</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Type Distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                </div>
+
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Priority vs Status Matrix</h3>
+                    <div class="chart-wrapper tall">
+                        <canvas id="matrixChart"></canvas>
+                    </div>
+                </div>
+                
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Monthly Trends</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        
+        
+        <div class="data-table">
+            <h3 class="table-title">Data Sample</h3>
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th style="width: 7%;">Key</th>
+                        <th style="width: 15%;">Summary</th>
+                        <th style="width: 33%;">Description</th>
+                        <th style="width: 15%;">Status</th>
+                        <th style="width: 10%;">Priority</th>
+                        <th style="width: 10%;">Type</th>
+                        <th style="width: 10%;">Updated</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+            <div id="pagination" style="margin-top:10px; text-align:center;"></div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+      
+    
+</body>
+</html>
